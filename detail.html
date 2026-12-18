@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kost Putri Kak Ja - ngekos?</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-house-chimney"></i> ngekos?
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#kost">Cari Kos</a>
+        <a href="index.html#area">Area Populer</a>
+      </div>
+      <a href="login.html" class="btn-login">Masuk</a>
+    </nav>
+  </div>
+
+  <!-- TAB NAVIGASI DETAIL -->
+  <div class="detail-tabs">
+    <div class="detail-tabs-inner">
+      <a href="#foto" class="active">Foto Properti</a>
+      <a href="#fasilitas">Fasilitas Kamar</a>
+      <a href="#umum">Fasilitas Umum</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#review">Review</a>
+      <a href="#pemilik">Pemilik Kos</a>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main class="detail-layout">
+    <div class="detail-main">
+
+      <!-- FOTO & INFO UTAMA -->
+      <section id="foto" style="padding-top: 0;">
+        <div class="gallery">
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=300&q=60');">
+            <span>Virtual Survey</span>
+          </div>
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=300&q=60');">
+            <span>Foto 1/2</span>
+          </div>
+        </div>
+
+        <h1 id="kosTitle">Kost Putri Kak Ja</h1>
+
+        <div class="meta-row">
+          <span class="pill" id="kosType">Kos Putri</span>
+          <span><i class="fa-solid fa-location-dot"></i> <span id="kosArea">Reuleut, Aceh Utara</span></span>
+          <span>·</span>
+          <span class="star"><i class="fa-solid fa-star"></i> <span id="kosRating">4.3</span></span>
+          <span id="kosReviewCount">(2)</span>
+        </div>
+
+        <div class="avail-row">
+          <div class="avail-red" id="availText">
+            <i class="fa-solid fa-door-open"></i> Tersedia 1 kamar
+          </div>
+          <div class="action-btns">
+            <button type="button"><i class="fa-regular fa-heart"></i> Simpan</button>
+            <button type="button"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
+          </div>
+        </div>
+
+        <div class="owner-row">
+          <div>
+            <strong>Kos disewakan oleh <span id="ownerName">Kak Ja</span></strong>
+            <small>Online 27 menit yang lalu</small>
+          </div>
+          <img class="owner-avatar" src="https://i.pravatar.cc/100?img=12" alt="Pemilik Kos" />
+        </div>
+      </section>
+
+      <!-- FASILITAS KAMAR -->
+      <section id="fasilitas">
+        <h2>Spesifikasi tipe kamar</h2>
+        <div class="fac-grid">
+          <div><i class="fa-solid fa-ruler-combined"></i> 3 x 4 meter</div>
+          <div><i class="fa-solid fa-box-archive"></i> Lemari / Storage</div>
+          <div><i class="fa-solid fa-bed"></i> Kasur</div>
+          <div><i class="fa-solid fa-window-maximize"></i> Jendela</div>
+          <div><i class="fa-solid fa-moon"></i> Guling</div>
+          <div><i class="fa-solid fa-clock"></i> Cermin</div>
+          <div><i class="fa-solid fa-couch"></i> Bantal</div>
+        </div>
+
+        <h2 style="margin-top: 28px;">Fasilitas kamar mandi</h2>
+        <div class="fac-grid">
+          <div><i class="fa-solid fa-bath"></i> K. Mandi Dalam</div>
+          <div><i class="fa-solid fa-toilet"></i> Kloset Duduk</div>
+          <div><i class="fa-solid fa-sink"></i> Wastafel</div>
+          <div><i class="fa-solid fa-shower"></i> Shower</div>
+          <div><i class="fa-solid fa-fire-flame-simple"></i> Air panas</div>
+        </div>
+
+        <h2 style="margin-top: 28px;">Catatan tambahan seputar fasilitas</h2>
+        <div class="notes-text" id="notesText">## Strategis ## Dekat Jalan Raya Medan - Banda Aceh, akses mudah ke kampus, pasar, dan pusat kota Lhokseumawe maupun Aceh Utara.</div>
+        <span class="toggle-link" onclick="toggleNotes()" id="toggleNotesBtn">Selengkapnya</span>
+      </section>
+
+      <!-- FASILITAS UMUM -->
+      <section id="umum">
+        <h2>Fasilitas Umum</h2>
+        <div class="fac-grid">
+          <div><i class="fa-solid fa-wifi"></i> WiFi High-Speed</div>
+          <div><i class="fa-solid fa-motorcycle"></i> Parkir Motor &amp; Mobil</div>
+          <div><i class="fa-solid fa-kitchen-set"></i> Dapur Bersama</div>
+          <div><i class="fa-solid fa-couch"></i> Ruang Tamu &amp; Co-Working</div>
+          <div><i class="fa-solid fa-video"></i> CCTV 24 Jam</div>
+          <div><i class="fa-solid fa-user-shield"></i> Security 24 Jam</div>
+          <div><i class="fa-solid fa-key"></i> Akses Smart Lock</div>
+          <div><i class="fa-solid fa-shirt"></i> Area Jemuran &amp; Cuci</div>
+        </div>
+      </section>
+
+      <!-- PERATURAN -->
+      <section>
+        <h2>Peraturan khusus tipe kamar ini</h2>
+        <div class="rules-list">
+          <div class="rule-item">
+            <i class="fa-solid fa-bed"></i>
+            <div>Maks. 1 orang/kamar</div>
+          </div>
+          <div class="rule-item">
+            <i class="fa-solid fa-user-slash"></i>
+            <div>Tidak untuk pasutri</div>
+          </div>
+          <div class="rule-item">
+            <i class="fa-solid fa-child-reaching"></i>
+            <div>Tidak boleh bawa anak</div>
+          </div>
+          <div class="rule-item">
+            <i class="fa-solid fa-coins"></i>
+            <div style="flex:1;">
+              <div class="deposit-row">
+                <span>Deposit</span>
+                <span>Rp1.000.000</span>
+              </div>
+              <div class="deposit-note">
+                Dikembalikan di akhir periode sewa jika tidak ditemukan kerusakan pada kamar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOKASI -->
+      <section id="lokasi">
+        <h2>Lokasi Kos</h2>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
+          <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i>
+          <span id="mapAddress">Reuleut / Uleereuleung, Aceh Utara (Jl. Raya Medan–Banda Aceh)</span>
+        </p>
+        <div id="map-detail"></div>
+        <div class="notes-text" id="landmarkText" style="margin-top: 14px;">
+          • Dekat Jalan Raya Medan–Banda Aceh & Jalur Kereta Api Uleereuleung
+          • Akses mudah ke Universitas Malikussaleh (Unimal) & Politeknik Negeri Lhokseumawe
+          • Dekat Pasar & pusat kuliner Muara Batu, Aceh Utara
+        </div>
+      </section>
+
+      <!-- REVIEW -->
+      <section id="review">
+        <h2>Review Penyewa</h2>
+        <div class="meta-row">
+          <span class="star"><i class="fa-solid fa-star"></i> <span id="reviewScore">4.3</span></span>
+          <span>dari 2 ulasan</span>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <span>Nadia</span>
+            <span class="star">★ 4.5</span>
+          </div>
+          <p>Kamar bersih, air lancar, dekat jalan raya dan mudah dijangkau dari Reuleut maupun Lhokseumawe.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <span>Rahmi</span>
+            <span class="star">★ 4.0</span>
+          </div>
+          <p>Pemilik ramah, lingkungan aman untuk kos putri, parkir luas.</p>
+        </div>
+      </section>
+
+      <!-- PEMILIK KOS -->
+      <section id="pemilik">
+        <h2>Cerita pemilik tentang kos ini</h2>
+        <p id="ownerStory" style="font-size: 14px; color: var(--text-muted); line-height: 1.65;">
+          Kos nyaman khusus putri di Reuleut, Aceh Utara. Fasilitas lengkap mulai dari kasur, lemari, kamar mandi dalam, WiFi, hingga parkir luas. Cocok untuk mahasiswi di wilayah Aceh Utara.
+        </p>
+      </section>
+    </div>
+
+    <!-- SIDEBAR KANAN -->
+    <aside class="detail-sidebar">
+      <div class="booking-card">
+        <div class="price-main">
+          <span id="priceText">Rp2.800.000</span><small id="priceUnit">/semester</small>
+        </div>
+
+        <div class="booking-inputs">
+          <input type="number" id="durationInput" value="1" min="1" />
+          <select id="durationSelect">
+            <option value="1">Lama sewa (semester)</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 14px; font-weight: 800; color: var(--primary); font-size: 16px;">
+          Total: <span id="totalText">Rp 2.800.000</span>
+        </div>
+
+        <a id="waLink" href="#" target="_blank" class="btn-tanya">
+          <i class="fa-regular fa-comment-dots"></i> Tanya Pemilik
+        </a>
+
+        <button type="button" class="btn-sewa" id="ajukanSewaBtn">
+          Booking via WhatsApp
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Nomor WA asli pemilik: +62 896-7121-1871 -> format wa.me: 6289671211871
+    const NOMOR_WA_DEFAULT = "6289671211871";
+
+    // Hanya 2 wilayah operasional: Reuleut (Aceh Utara) & Bukit Indah (Lhokseumawe)
+    const lokasiData = {
+      reuleut: {
+        title: "Kost Putri Kak Ja",
+        area: "Reuleut, Aceh Utara",
+        owner: "Kak Ja",
+        price: 2800000,
+        unit: "/semester",
+        rating: "4.3",
+        coords: [5.2352, 97.0412], // daratan Uleereuleung / Reuleut
+        address: "Reuleut / Uleereuleung, Aceh Utara (Jl. Raya Medan–Banda Aceh)",
+        landmarks: "• Dekat Jalan Raya Medan–Banda Aceh & Jalur Kereta Api Uleereuleung\n• Akses mudah ke Universitas Malikussaleh (Unimal) & Politeknik Negeri Lhokseumawe\n• Dekat Pasar & pusat kuliner Muara Batu, Aceh Utara",
+        story: "Kos nyaman khusus putri di Reuleut, Aceh Utara. Fasilitas lengkap mulai dari kasur, lemari, kamar mandi dalam, WiFi, hingga parkir luas. Cocok untuk mahasiswi di wilayah Aceh Utara."
+      },
+      bukitindah: {
+        title: "Kost Putri Kak Ja",
+        area: "Bukit Indah, Lhokseumawe",
+        owner: "Kak Ja",
+        price: 2800000,
+        unit: "/semester",
+        rating: "4.3",
+        coords: [5.1745, 97.1485], // daratan Bukit Indah, Lhokseumawe
+        address: "Bukit Indah, Lhokseumawe, Aceh",
+        landmarks: "• Dekat Politeknik Negeri Lhokseumawe & Universitas Malikussaleh\n• Dekat pusat kota Lhokseumawe & fasilitas umum\n• Akses mudah ke RSU Cut Meutia & Jalan Medan–Banda Aceh",
+        story: "Kos nyaman khusus putri di Bukit Indah, Lhokseumawe. Lokasi strategis dekat kampus, pusat perbelanjaan, dan fasilitas umum kota Lhokseumawe."
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const areaParam = (params.get('area') || '').toLowerCase();
+    const idParam = params.get('id');
+    const isBukitIndah = areaParam === 'bukitindah' || areaParam === 'bukit-indah' || idParam === '14';
+    const data = isBukitIndah ? lokasiData.bukitindah : lokasiData.reuleut;
+
+    // Isi konten dinamis
+    document.getElementById('kosTitle').textContent = data.title;
+    document.getElementById('kosArea').textContent = data.area;
+    document.getElementById('ownerName').textContent = data.owner;
+    document.getElementById('kosRating').textContent = data.rating;
+    document.getElementById('reviewScore').textContent = data.rating;
+    document.getElementById('mapAddress').textContent = data.address;
+    document.getElementById('landmarkText').textContent = data.landmarks;
+    document.getElementById('ownerStory').textContent = data.story;
+    document.getElementById('priceText').textContent = 'Rp' + data.price.toLocaleString('id-ID');
+    document.getElementById('priceUnit').textContent = data.unit;
+
+    // Sinkronkan sisa kamar dengan data dashboard jika ada
+    try {
+      const daftarKos = JSON.parse(localStorage.getItem('ngekos_daftar_kos') || '[]');
+      if (Array.isArray(daftarKos) && daftarKos.length) {
+        const cocok = daftarKos.find(k =>
+          (isBukitIndah && k.lokasi.toLowerCase().includes('bukit')) ||
+          (!isBukitIndah && k.lokasi.toLowerCase().includes('reuleut'))
+        );
+        if (cocok) {
+          const total = Math.max(1, parseInt(cocok.totalKamar) || 1);
+          const terisi = Math.min(total, Math.max(0, parseInt(cocok.terisi) || 0));
+          const sisa = total - terisi;
+          document.getElementById('availText').innerHTML = sisa > 0
+            ? `<i class="fa-solid fa-door-open"></i> Tersedia ${sisa} kamar`
+            : `<i class="fa-solid fa-door-closed"></i> Kamar penuh`;
+        }
+      }
+    } catch (e) {}
+
+    // Kalkulator total harga
+    const durationInput = document.getElementById('durationInput');
+    const totalText = document.getElementById('totalText');
+
+    function hitungTotal() {
+      const qty = Math.max(1, parseInt(durationInput.value) || 1);
+      const total = qty * data.price;
+      totalText.textContent = 'Rp ' + total.toLocaleString('id-ID');
+      return total;
+    }
+    durationInput.addEventListener('input', hitungTotal);
+    hitungTotal();
+
+    // Normalisasi nomor WA
+    function normalizeWA(num) {
+      let n = String(num || '').replace(/[^0-9]/g, '');
+      if (n.startsWith('0')) n = '62' + n.slice(1);
+      if (n.startsWith('8')) n = '62' + n;
+      return n;
+    }
+
+    // Ambil nomor WA dari Profil Pemilik di dashboard; fallback ke 6289671211871
+    function getNomorWA() {
+      let nomor = NOMOR_WA_DEFAULT;
+      try {
+        const ownerSaved = JSON.parse(localStorage.getItem('ngekos_owner_data') || '{}');
+        if (ownerSaved.wa && ownerSaved.wa.replace(/[^0-9]/g, '').length >= 10) {
+          const norm = normalizeWA(ownerSaved.wa);
+          if (norm !== '6281234567890') nomor = norm;
+        }
+      } catch (e) {}
+      return normalizeWA(nomor);
+    }
+
+    // Link WhatsApp
+    function bukaWA() {
+      const qty = Math.max(1, parseInt(durationInput.value) || 1);
+      const total = hitungTotal();
+      const nomor = getNomorWA();
+      const pesan = `Halo ${data.owner}, saya ingin booking ${data.title} di ${data.area} selama ${qty} semester. Total: Rp ${total.toLocaleString('id-ID')}`;
+      window.open('https://wa.me/' + nomor + '?text=' + encodeURIComponent(pesan), '_blank');
+    }
+
+    document.getElementById('waLink').addEventListener('click', function (e) {
+      e.preventDefault();
+      bukaWA();
+    });
+    document.getElementById('ajukanSewaBtn').addEventListener('click', bukaWA);
+
+    // Toggle catatan fasilitas
+    function toggleNotes() {
+      const notes = document.getElementById('notesText');
+      const btn = document.getElementById('toggleNotesBtn');
+      const shortText = "## Strategis ## Dekat Jalan Raya Medan - Banda Aceh, akses mudah ke kampus, pasar, dan pusat kota Lhokseumawe maupun Aceh Utara.";
+      const fullText = shortText + "\nTersedia WiFi, dapur bersama, ruang jemuran, parkir luas, CCTV 24 jam, dan lingkungan aman khusus putri.";
+
+      if (btn.textContent === 'Selengkapnya') {
+        notes.textContent = fullText;
+        btn.textContent = 'Sembunyikan';
+      } else {
+        notes.textContent = shortText;
+        btn.textContent = 'Selengkapnya';
+      }
+    }
+
+    // Tab aktif saat diklik
+    const tabLinks = document.querySelectorAll('.detail-tabs a');
+    tabLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        tabLinks.forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Peta Leaflet (zoom 15, fokus daratan)
+    const mapEl = document.getElementById('map-detail');
+    if (mapEl) {
+      const map = L.map('map-detail').setView(data.coords, 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      L.marker(data.coords)
+        .addTo(map)
+        .bindPopup(`<b>${data.title}</b><br>${data.area}`)
+        .openPopup();
+    }
+  </script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

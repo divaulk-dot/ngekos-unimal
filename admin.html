@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Ngekos?</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-light: #EFF6FF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --green: #16A34A;
+      --green-light: #DCFCE7;
+      --red: #DC2626;
+      --red-light: #FEE2E2;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text-main); }
+
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; height: 70px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; z-index: 1000;
+    }
+    .brand { font-size: 24px; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .role-badge { background: var(--primary-light); color: var(--primary); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .btn-outline { background: #fff; color: var(--text-main); border: 1px solid #CBD5E1; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-outline:hover { background: #F1F5F9; }
+    .btn-logout { background: #EF4444; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13.5px; }
+    .btn-logout:hover { background: #DC2626; }
+
+    .layout { display: flex; padding-top: 70px; min-height: 100vh; }
+    .sidebar { width: 250px; background: #fff; border-right: 1px solid var(--border); padding: 26px 14px; flex-shrink: 0; }
+    .sidebar-title { font-size: 12px; font-weight: 800; color: var(--text-muted); margin: 0 12px 12px; letter-spacing: 0.5px; }
+    .menu-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 14px; border-radius: 10px;
+      color: #475569; font-weight: 600; font-size: 14px;
+      text-decoration: none; margin-bottom: 6px; cursor: pointer;
+      border: none; background: transparent; width: 100%; text-align: left; position: relative;
+    }
+    .menu-item:hover { background: #F1F5F9; color: var(--primary); }
+    .menu-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+    .menu-item i { width: 18px; text-align: center; }
+    .menu-count { margin-left: auto; background: #EF4444; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+
+    .main { flex: 1; padding: 30px 36px; max-width: 1120px; }
+    .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
+    .page-head h1 { font-size: 26px; font-weight: 800; }
+    .page-head p { color: var(--text-muted); font-size: 13.5px; margin-top: 4px; }
+
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13.5px;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger { background: #fff; color: var(--red); border: 1px solid #FCA5A5; padding: 7px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12.5px; }
+    .btn-danger:hover { background: var(--red-light); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .stat-card small { color: var(--text-muted); font-size: 12.5px; font-weight: 600; }
+    .stat-card strong { display: block; font-size: 26px; font-weight: 800; color: var(--primary); margin-top: 5px; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 22px; box-shadow: 0 6px 20px -14px rgba(15,23,42,0.15); }
+    .card h2 { font-size: 17px; font-weight: 800; margin-bottom: 16px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 9px; font-size: 13.5px; background: #F8FAFC; outline: none; }
+    .field input:focus, .field select:focus { background: #fff; border-color: var(--primary); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 12px; color: var(--text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+    td strong { font-weight: 700; }
+    .td-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .badge { padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-red { background: var(--red-light); color: var(--red); }
+    .badge-amber { background: var(--amber-light); color: var(--amber); }
+
+    .hidden { display: none !important; }
+    @media (max-width: 950px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 22px 16px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-nav">
+    <a href="index.html" class="brand"><i class="fa-solid fa-house-chimney"></i> ngekos?</a>
+    <div class="nav-right">
+      <span class="role-badge"><i class="fa-solid fa-user-shield"></i> Admin</span>
+      <a href="index.html" class="btn-outline"><i class="fa-solid fa-globe"></i> Lihat Web</a>
+      <button class="btn-logout" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="sidebar-title">MENU ADMIN</p>
+      <button class="menu-item active" onclick="showTab('dashboard', this)">
+        <i class="fa-solid fa-chart-line"></i> Ringkasan
+      </button>
+      <button class="menu-item" onclick="showTab('kos', this)">
+        <i class="fa-solid fa-building"></i> Data Kos
+        <span class="menu-count" id="countKos">0</span>
+      </button>
+      <button class="menu-item" onclick="showTab('booking', this)">
+        <i class="fa-solid fa-calendar-check"></i> Monitoring Booking
+        <span class="menu-count" id="countBooking">0</span>
+      </button>
+      <button class="menu-item" onclick="showTab('users', this)">
+        <i class="fa-solid fa-users"></i> Pengguna
+      </button>
+    </aside>
+
+    <main class="main">
+      <!-- TAB RINGKASAN -->
+      <div id="tab-dashboard">
+        <div class="page-head">
+          <div>
+            <h1>Panel Admin Ngekos?</h1>
+            <p>Kelola konten website: Data Kos &amp; Pengguna. Untuk ACC pengajuan sewa dilakukan oleh Pemilik Kos.</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card"><small>Total Kos</small><strong id="statKos">0</strong></div>
+          <div class="stat-card"><small>Total Kamar</small><strong id="statKamar">0</strong></div>
+          <div class="stat-card"><small>Pengajuan Menunggu</small><strong id="statPending">0</strong></div>
+          <div class="stat-card"><small>Total Pengguna</small><strong id="statUsers">0</strong></div>
+        </div>
+
+        <div class="card">
+          <h2>Catatan Peran Admin</h2>
+          <div id="ringkasanList" style="font-size:13.5px;color:var(--text-muted);line-height:1.8;"></div>
+        </div>
+      </div>
+
+      <!-- TAB DATA KOS -->
+      <div id="tab-kos" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1>Data Kos</h1>
+            <p>Tambah, edit, atau hapus data kos yang tampil di website.</p>
+          </div>
+          <button class="btn-primary" onclick="resetFormKos()">
+            <i class="fa-solid fa-plus"></i> Tambah Kos Baru
+          </button>
+        </div>
+
+        <div class="card">
+          <h2 id="formKosTitle">Tambah Kos</h2>
+          <input type="hidden" id="kosEditId" />
+          <div class="form-grid">
+            <div class="field">
+              <label>Nama Kos</label>
+              <input type="text" id="inNama" placeholder="Contoh: Kost Putri Kak Ja" />
+            </div>
+            <div class="field">
+              <label>Lokasi</label>
+              <select id="inLokasi">
+                <option value="Reuleut, Aceh Utara">Reuleut, Aceh Utara</option>
+                <option value="Bukit Indah, Lhokseumawe">Bukit Indah, Lhokseumawe</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Harga / Semester (Rp)</label>
+              <input type="number" id="inHarga" placeholder="2800000" min="0" step="50000" />
+            </div>
+            <div class="field">
+              <label>Tipe Kos</label>
+              <select id="inTipe">
+                <option value="Kos Putri">Kos Putri</option>
+                <option value="Kos Putra">Kos Putra</option>
+                <option value="Kos Campur">Kos Campur</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nomor WhatsApp</label>
+              <input type="text" id="inWA" placeholder="6289671211871" />
+            </div>
+            <div class="field">
+              <label>Titik Lokasi (lat, lng)</label>
+              <input type="text" id="inCoords" placeholder="5.2352, 97.0412" />
+            </div>
+            <div class="field">
+              <label>Total Kamar</label>
+              <input type="number" id="inTotalKamar" value="2" min="1" />
+            </div>
+            <div class="field">
+              <label>Kamar Terisi</label>
+              <input type="number" id="inTerisi" value="0" min="0" />
+            </div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: 2fr 2fr;">
+            <div class="field">
+              <label>Link Foto (opsional)</label>
+              <input type="text" id="inFoto" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label>Fasilitas / Deskripsi (opsional)</label>
+              <input type="text" id="inFasilitas" placeholder="WiFi, Kasur, Kamar Mandi Dalam" />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button class="btn-primary" onclick="simpanKos()"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+            <button class="btn-outline" onclick="resetFormKos()">Batal / Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Daftar Kos</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Lokasi</th>
+                  <th>Tipe</th>
+                  <th>Harga</th>
+                  <th>Kamar</th>
+                  <th>WA</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyKos"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB MONITORING BOOKING (READ ONLY) -->
+      <div id="tab-booking" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1>Monitoring Booking &amp; Pengajuan</h1>
+            <p>Hanya melihat status. Tombol Terima / Tolak (ACC) ada di Dashboard Pemilik Kos, bukan di Admin.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mahasiswa</th>
+                  <th>Kos</th>
+                  <th>Durasi</th>
+                  <th>Total</th>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyBooking"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PENGGUNA -->
+      <div id="tab-users" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1>Manajemen Pengguna</h1>
+            <p>Daftar akun Mahasiswa, Pemilik Kos, dan Admin pada sistem.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Email / No HP</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyUsers"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Proteksi role admin (jika bukan admin, arahkan sesuai role)
+    (function guardAdmin() {
+      const raw = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser') || localStorage.getItem('ngekos_user');
+      if (!raw) return; // biarkan tampil untuk preview lokal
+      try {
+        const u = JSON.parse(raw);
+        const r = String(u.role || u.status || '').toLowerCase();
+        if (r && !r.includes('admin')) {
+          if (r.includes('pemilik')) window.location.replace('dashboard.html');
+          else window.location.replace('profile.html');
+        }
+      } catch (e) {}
+    })();
+
+    const WA_DEFAULT = '6289671211871';
+
+    const defaultDaftarKos = [
+      { id: 1, nama: 'Kost Putri Ayana', lokasi: 'Reuleut, Aceh Utara', tipe: 'Kos Putri', harga: 2500000, wa: WA_DEFAULT, coords: '5.2352, 97.0412', totalKamar: 2, terisi: 1, foto: '', fasilitas: 'WiFi, Kasur, Lemari' },
+      { id: 2, nama: 'Kost Putri Kak Ja', lokasi: 'Reuleut, Aceh Utara', tipe: 'Kos Putri', harga: 2800000, wa: WA_DEFAULT, coords: '5.2352, 97.0412', totalKamar: 2, terisi: 1, foto: '', fasilitas: 'WiFi, KM Dalam, Parkir' },
+      { id: 3, nama: 'Azka Kost', lokasi: 'Reuleut, Aceh Utara', tipe: 'Kos Putri', harga: 3500000, wa: WA_DEFAULT, coords: '5.2355, 97.0420', totalKamar: 1, terisi: 1, foto: '', fasilitas: 'AC, WiFi, KM Dalam' },
+      { id: 4, nama: 'Kos Putra Al Fazza', lokasi: 'Bukit Indah, Lhokseumawe', tipe: 'Kos Putra', harga: 3000000, wa: WA_DEFAULT, coords: '5.1745, 97.1485', totalKamar: 2, terisi: 0, foto: '', fasilitas: 'WiFi, Parkir, Dapur' }
+    ];
+
+    const defaultPengajuan = [
+      { id: 1, nama: 'Ayu Rizki Fajarna', kampus: 'Mahasiswa Unimal', kosId: 2, namaKos: 'Kost Putri Kak Ja', lokasi: 'Reuleut, Aceh Utara', durasi: '1 Semester', total: 2800000, status: 'menunggu', tanggal: '12/18/2026' }
+    ];
+
+    let daftarKos = [];
+    let daftarPengajuan = [];
+    let daftarUsers = [];
+
+    function normalizeWA(num) {
+      let n = String(num || '').replace(/[^0-9]/g, '');
+      if (n.startsWith('0')) n = '62' + n.slice(1);
+      if (n.startsWith('8')) n = '62' + n;
+      return n || WA_DEFAULT;
+    }
+
+    function formatRupiah(a) { return 'Rp' + Number(a || 0).toLocaleString('id-ID'); }
+
+    function loadAll() {
+      const savedKos = localStorage.getItem('ngekos_daftar_kos');
+      if (savedKos) {
+        try {
+          const p = JSON.parse(savedKos);
+          daftarKos = Array.isArray(p) && p.length ? p : JSON.parse(JSON.stringify(defaultDaftarKos));
+        } catch (e) { daftarKos = JSON.parse(JSON.stringify(defaultDaftarKos)); }
+      } else {
+        daftarKos = JSON.parse(JSON.stringify(defaultDaftarKos));
+        localStorage.setItem('ngekos_daftar_kos', JSON.stringify(daftarKos));
+      }
+
+      daftarKos = daftarKos.map((k, i) => ({
+        id: k.id || i + 1,
+        nama: k.nama || 'Kos Tanpa Nama',
+        lokasi: (k.lokasi || 'Reuleut, Aceh Utara').includes('Bukit') ? 'Bukit Indah, Lhokseumawe' : 'Reuleut, Aceh Utara',
+        tipe: k.tipe || 'Kos Putri',
+        harga: parseInt(k.harga) || 2800000,
+        wa: normalizeWA(k.wa || WA_DEFAULT),
+        coords: k.coords || (String(k.lokasi || '').includes('Bukit') ? '5.1745, 97.1485' : '5.2352, 97.0412'),
+        totalKamar: Math.max(1, parseInt(k.totalKamar) || 1),
+        terisi: Math.max(0, parseInt(k.terisi) || 0),
+        foto: k.foto || '',
+        fasilitas: k.fasilitas || 'WiFi, Kasur, Lemari'
+      }));
+
+      const savedPengajuan = localStorage.getItem('ngekos_pengajuan');
+      if (savedPengajuan) {
+        try {
+          const p = JSON.parse(savedPengajuan);
+          daftarPengajuan = Array.isArray(p) ? p : JSON.parse(JSON.stringify(defaultPengajuan));
+        } catch (e) { daftarPengajuan = JSON.parse(JSON.stringify(defaultPengajuan)); }
+      } else {
+        daftarPengajuan = JSON.parse(JSON.stringify(defaultPengajuan));
+        localStorage.setItem('ngekos_pengajuan', JSON.stringify(daftarPengajuan));
+      }
+
+      const savedUsers = localStorage.getItem('ngekos_users');
+      if (savedUsers) {
+        try { daftarUsers = JSON.parse(savedUsers) || []; } catch (e) { daftarUsers = []; }
+      }
+      if (!daftarUsers.length) {
+        daftarUsers = [
+          { nama: 'Admin ngekos?', email: 'admin@ngekos.id', role: 'admin', status: 'Admin' },
+          { nama: 'Kak Ja', email: 'pemilik@ngekos.id', role: 'pemilik', status: 'Pemilik Kos' },
+          { nama: 'Ayu Rizki Fajarna', email: 'ayurizkifajarna@gmail.com', role: 'mahasiswa', status: 'Pencari Kos (Mahasiswa)' }
+        ];
+        localStorage.setItem('ngekos_users', JSON.stringify(daftarUsers));
+      }
+
+      try {
+        const curRaw = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+        if (curRaw) {
+          const cur = JSON.parse(curRaw);
+          if (cur.email && !daftarUsers.some(u => u.email === cur.email)) {
+            daftarUsers.push({
+              nama: cur.nama || '-',
+              email: cur.email,
+              role: cur.role || 'mahasiswa',
+              status: cur.status || 'Pengguna'
+            });
+            localStorage.setItem('ngekos_users', JSON.stringify(daftarUsers));
+          }
+        }
+      } catch (e) {}
+    }
+
+    function simpanKosStorage() {
+      localStorage.setItem('ngekos_daftar_kos', JSON.stringify(daftarKos));
+    }
+
+    function renderAll() {
+      const totalKamar = daftarKos.reduce((a, k) => a + (parseInt(k.totalKamar) || 1), 0);
+      const pending = daftarPengajuan.filter(p => p.status === 'menunggu').length;
+
+      document.getElementById('statKos').textContent = daftarKos.length;
+      document.getElementById('statKamar').textContent = totalKamar;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statUsers').textContent = daftarUsers.length;
+
+      document.getElementById('countKos').textContent = daftarKos.length;
+      document.getElementById('countBooking').textContent = pending;
+      if (!pending) document.getElementById('countBooking').classList.add('hidden');
+      else document.getElementById('countBooking').classList.remove('hidden');
+
+      document.getElementById('ringkasanList').innerHTML = `
+        • Admin hanya mengelola <strong>konten website</strong>: data kos, foto/deskripsi, dan daftar pengguna.<br/>
+        • <strong>ACC / Terima / Tolak pengajuan sewa</strong> sepenuhnya dilakukan oleh <strong>Pemilik Kos</strong> melalui Dashboard Pemilik.<br/>
+        • Total <strong>${daftarKos.length} kos</strong> terdaftar di Reuleut, Aceh Utara &amp; Bukit Indah, Lhokseumawe (${totalKamar} kamar).<br/>
+        • <strong>${pending} pengajuan</strong> masih menunggu keputusan pemilik kos.
+      `;
+
+      renderKosTable();
+      renderBookingTable();
+      renderUsersTable();
+    }
+
+    function renderKosTable() {
+      const tbody = document.getElementById('tbodyKos');
+      tbody.innerHTML = '';
+      if (!daftarKos.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--text-muted);">Belum ada data kos.</td></tr>`;
+        return;
+      }
+      daftarKos.forEach(k => {
+        const total = Math.max(1, parseInt(k.totalKamar) || 1);
+        const terisi = Math.min(total, Math.max(0, parseInt(k.terisi) || 0));
+        const sisa = total - terisi;
+        const badgeKamar = sisa > 0
+          ? `<span class="badge badge-green">Sisa ${sisa}</span>`
+          : `<span class="badge badge-blue">Penuh</span>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${k.nama}</strong></td>
+            <td>${k.lokasi}</td>
+            <td>${k.tipe}</td>
+            <td>${formatRupiah(k.harga)}</td>
+            <td>${badgeKamar}<div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${terisi}/${total} terisi</div></td>
+            <td>${k.wa}</td>
+            <td>
+              <div class="td-actions">
+                <button class="btn-primary btn-sm" onclick="editKos(${k.id})"><i class="fa-solid fa-pen"></i> Edit</button>
+                <button class="btn-danger btn-sm" onclick="hapusKos(${k.id})"><i class="fa-solid fa-trash"></i> Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // MONITORING BOOKING SAJA (READ ONLY, TANPA TOMBOL ACC)
+    function renderBookingTable() {
+      const tbody = document.getElementById('tbodyBooking');
+      tbody.innerHTML = '';
+      if (!daftarPengajuan.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--text-muted);">Belum ada pengajuan booking.</td></tr>`;
+        return;
+      }
+      daftarPengajuan.forEach(p => {
+        let badge = '';
+        if (p.status === 'menunggu') {
+          badge = `<span class="badge badge-amber"><i class="fa-solid fa-clock"></i> Menunggu ACC Pemilik</span>`;
+        } else if (p.status === 'diterima') {
+          badge = `<span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Diterima Pemilik</span>`;
+        } else {
+          badge = `<span class="badge badge-red"><i class="fa-solid fa-circle-xmark"></i> Ditolak Pemilik</span>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${p.nama}</strong><div style="font-size:12px;color:var(--text-muted);">${p.kampus || '-'}</div></td>
+            <td>${p.namaKos}<div style="font-size:12px;color:var(--text-muted);">${p.lokasi || ''}</div></td>
+            <td>${p.durasi || '1 Semester'}</td>
+            <td>${formatRupiah(p.total)}</td>
+            <td>${p.tanggal || '-'}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById('tbodyUsers');
+      tbody.innerHTML = '';
+      daftarUsers.forEach(u => {
+        const r = String(u.role || '').toLowerCase();
+        const roleBadge = r.includes('admin')
+          ? `<span class="badge badge-blue">Admin</span>`
+          : r.includes('pemilik')
+          ? `<span class="badge badge-green">Pemilik Kos</span>`
+          : `<span class="badge badge-amber">Mahasiswa</span>`;
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${u.nama}</strong></td>
+            <td>${u.email}</td>
+            <td>${roleBadge}</td>
+            <td>${u.status || '-'}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // ===== CRUD KOS (KONTEN WEBSITE) =====
+    function resetFormKos() {
+      document.getElementById('kosEditId').value = '';
+      document.getElementById('formKosTitle').textContent = 'Tambah Kos';
+      document.getElementById('inNama').value = '';
+      document.getElementById('inLokasi').value = 'Reuleut, Aceh Utara';
+      document.getElementById('inHarga').value = 2800000;
+      document.getElementById('inTipe').value = 'Kos Putri';
+      document.getElementById('inWA').value = WA_DEFAULT;
+      document.getElementById('inCoords').value = '5.2352, 97.0412';
+      document.getElementById('inTotalKamar').value = 2;
+      document.getElementById('inTerisi').value = 0;
+      document.getElementById('inFoto').value = '';
+      document.getElementById('inFasilitas').value = '';
+    }
+
+    function editKos(id) {
+      const k = daftarKos.find(x => x.id === id);
+      if (!k) return;
+      showTab('kos', document.querySelectorAll('.menu-item')[1]);
+      document.getElementById('kosEditId').value = k.id;
+      document.getElementById('formKosTitle').textContent = 'Edit Kos: ' + k.nama;
+      document.getElementById('inNama').value = k.nama;
+      document.getElementById('inLokasi').value = k.lokasi.includes('Bukit') ? 'Bukit Indah, Lhokseumawe' : 'Reuleut, Aceh Utara';
+      document.getElementById('inHarga').value = k.harga;
+      document.getElementById('inTipe').value = k.tipe;
+      document.getElementById('inWA').value = k.wa || WA_DEFAULT;
+      document.getElementById('inCoords').value = k.coords || '';
+      document.getElementById('inTotalKamar').value = k.totalKamar;
+      document.getElementById('inTerisi').value = k.terisi;
+      document.getElementById('inFoto').value = k.foto || '';
+      document.getElementById('inFasilitas').value = k.fasilitas || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function simpanKos() {
+      const id = document.getElementById('kosEditId').value;
+      const nama = document.getElementById('inNama').value.trim();
+      const lokasi = document.getElementById('inLokasi').value;
+      const harga = parseInt(document.getElementById('inHarga').value) || 0;
+      const tipe = document.getElementById('inTipe').value;
+      const wa = normalizeWA(document.getElementById('inWA').value);
+      const coords = document.getElementById('inCoords').value.trim() || (lokasi.includes('Bukit') ? '5.1745, 97.1485' : '5.2352, 97.0412');
+      let total = parseInt(document.getElementById('inTotalKamar').value) || 1;
+      let terisi = parseInt(document.getElementById('inTerisi').value) || 0;
+      const foto = document.getElementById('inFoto').value.trim();
+      const fasilitas = document.getElementById('inFasilitas').value.trim();
+
+      if (!nama) { alert('Nama kos wajib diisi!'); return; }
+      if (total < 1) total = 1;
+      if (terisi < 0) terisi = 0;
+      if (terisi > total) { alert('Kamar terisi tidak boleh melebihi total kamar!'); return; }
+
+      if (id) {
+        const idx = daftarKos.findIndex(k => k.id === Number(id));
+        if (idx !== -1) {
+          daftarKos[idx] = { ...daftarKos[idx], nama, lokasi, harga, tipe, wa, coords, totalKamar: total, terisi, foto, fasilitas };
+        }
+      } else {
+        const newId = daftarKos.length ? Math.max(...daftarKos.map(k => k.id)) + 1 : 1;
+        daftarKos.push({ id: newId, nama, lokasi, harga, tipe, wa, coords, totalKamar: total, terisi, foto, fasilitas });
+      }
+
+      simpanKosStorage();
+      resetFormKos();
+      renderAll();
+      alert('Data kos berhasil disimpan!');
+    }
+
+    function hapusKos(id) {
+      const k = daftarKos.find(x => x.id === id);
+      if (!k) return;
+      if (!confirm(`Hapus "${k.nama}"?`)) return;
+      daftarKos = daftarKos.filter(x => x.id !== id);
+      simpanKosStorage();
+      renderAll();
+    }
+
+    function showTab(tab, btn) {
+      document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      ['dashboard','kos','booking','users'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function logout() {
+      if (confirm('Yakin ingin keluar dari Panel Admin?')) {
+        ['currentUser','ngekos_user','ngekos_profile','ngekos_profile_edit','ngekos_owner_data',
+         'user','loggedInUser','userData','email','userEmail','nama','username','role']
+          .forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+        window.location.href = 'login.html';
+      }
+    }
+
+    loadAll();
+    renderAll();
+  </script>
+</body>
+</html>

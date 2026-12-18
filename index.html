@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ngekos? - Premium Kos Unimal</title>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PETA: Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- CSS Kita -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney"></i> ngekos?</a>
+            <div class="nav-links">
+                <a href="#rekomendasi">Cari Kos</a>
+                <a href="#peta-lokasi">Peta Lokasi</a>
+                <a href="#area-populer">Area Populer</a>
+                <a href="#pusat-bantuan">Pusat Bantuan</a>
+            </div>
+            <a href="login.html" class="btn-login">Masuk / Daftar</a>
+        </nav>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-crown"></i> Platform Kos #1 Unimal</div>
+            <h1>Temukan Hunian <span>Premium</span> di Sekitar Kampus.</h1>
+            <p>Akses pilihan kos eksklusif dan nyaman di area Reuleut & Bukit Indah Lhokseumawe.</p>
+            
+            <!-- SEARCH BAR -->
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Cari nama kos, area..." onkeypress="handleEnter(event)">
+                </div>
+                <button type="button" id="search-btn" onclick="cariKos()">Cari Kos</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION REKOMENDASI -->
+    <section class="section" id="rekomendasi">
+        <div class="section-header">
+            <h2 class="section-title">Pilihan Eksklusif</h2>
+            <p class="section-sub">Kurasi kos terbaik dengan fasilitas standar hotel.</p>
+        </div>
+        <div class="grid-kos" id="kos-container"></div>
+    </section>
+
+    <!-- SECTION PETA (PASTIKAN TINGGINYA ADA) -->
+    <section class="section" id="peta-lokasi">
+        <div class="section-header">
+            <h2 class="section-title">Peta Sebaran Kos</h2>
+            <p class="section-sub">Lihat lokasi kos secara interaktif.</p>
+        </div>
+        <!-- Wadah Peta Wajib punya height dan z-index -->
+        <div id="map-home" style="height: 500px; width: 100%; border-radius: 24px; z-index: 1; border: 4px solid rgba(255,255,255,0.8); box-shadow: 0 10px 30px rgba(37,99,235,0.1);"></div>
+    </section>
+
+    <!-- SECTION AREA POPULER (ALA MAMIKOS) -->
+    <section class="section" id="area-populer">
+        <div class="section-header" style="text-align: left; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h2 class="section-title">Kos Sekitar Kampus</h2>
+                <p class="section-sub">Pilih area terdekat dengan kampusmu.</p>
+            </div>
+        </div>
+        
+        <div class="campus-grid">
+            <div class="campus-card" onclick="filterArea('Reuleut')">
+                <div class="campus-icon" style="background: #E0F2FE; color: #0284C7;"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                    <h4>Unimal Reuleut</h4>
+                    <p>Kampus Utama</p>
+                </div>
+            </div>
+            
+            <div class="campus-card" onclick="filterArea('Bukit Indah')">
+                <div class="campus-icon" style="background: #FCE7F3; color: #DB2777;"><i class="fa-solid fa-building-columns"></i></div>
+                <div>
+                    <h4>Unimal Bukit Indah</h4>
+                    <p>Lhokseumawe</p>
+                </div>
+            </div>
+
+            <div class="campus-card" onclick="filterArea('Muara Satu')">
+                <div class="campus-icon" style="background: #FEF3C7; color: #D97706;"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div>
+                    <h4>Muara Satu</h4>
+                    <p>Area Sekitar</p>
+                </div>
+            </div>
+
+            <div class="campus-card" onclick="filterArea('')">
+                <div class="campus-icon" style="background: #F1F5F9; color: #475569;"><i class="fa-solid fa-map"></i></div>
+                <div>
+                    <h4>Semua Area</h4>
+                    <p>Lihat Semua</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PUSAT BANTUAN -->
+    <section class="section" id="pusat-bantuan">
+        <div class="section-header">
+            <h2 class="section-title">Pusat Bantuan</h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    Bagaimana cara membooking kos?
+                    <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-body">Pilih kos favoritmu, klik tombol "Booking via WhatsApp" di halaman detail.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    Apakah data kos terverifikasi?
+                    <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-body">Ya, semua data telah melalui proses pengecekan oleh Admin kami.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <!-- 1. Leaflet JS untuk Peta -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- 2. Main JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

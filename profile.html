@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Mahasiswa - ngekos?</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background:#F8FAFC; color:#0F172A; font-family:'Plus Jakarta Sans',sans-serif; margin:0; }
+    .top-nav { position:fixed; top:0; left:0; right:0; height:70px; background:rgba(255,255,255,0.92); backdrop-filter:blur(10px); border-bottom:1px solid #E2E8F0; display:flex; align-items:center; justify-content:space-between; padding:0 32px; z-index:1000; }
+    .top-nav .brand { font-size:24px; font-weight:800; color:#2563EB; display:flex; align-items:center; gap:8px; text-decoration:none; }
+    .nav-right { display:flex; align-items:center; gap:12px; }
+    .role-badge { background:#EFF6FF; color:#2563EB; padding:7px 14px; border-radius:999px; font-size:13px; font-weight:700; }
+    .btn-logout { background:#EF4444; color:#fff; border:none; padding:10px 22px; border-radius:8px; font-weight:700; cursor:pointer; font-size:14px; }
+    .profile-layout { display:flex; padding-top:70px; min-height:100vh; }
+    .sidebar { width:260px; background:#fff; border-right:1px solid #E2E8F0; padding:28px 16px; flex-shrink:0; }
+    .sidebar-title { font-size:13px; font-weight:800; color:#64748B; margin:0 12px 16px; }
+    .menu-item { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; color:#475569; font-weight:600; font-size:14px; text-decoration:none; margin-bottom:6px; cursor:pointer; border:none; background:transparent; width:100%; text-align:left; }
+    .menu-item:hover { background:#F1F5F9; color:#2563EB; }
+    .menu-item.active { background:#EFF6FF; color:#2563EB; font-weight:700; }
+    .main-content { flex:1; padding:36px 40px; max-width:960px; }
+    .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+    .page-header h1 { font-size:28px; font-weight:800; margin:0; }
+    .btn-primary { background:#2563EB; color:#fff; border:none; padding:11px 20px; border-radius:10px; font-weight:700; cursor:pointer; font-size:14px; display:inline-flex; align-items:center; gap:8px; }
+    .btn-secondary { background:#fff; color:#0F172A; border:1px solid #CBD5E1; padding:11px 18px; border-radius:10px; font-weight:600; cursor:pointer; font-size:14px; }
+    .card { background:#fff; border:1px solid #E2E8F0; border-radius:18px; padding:26px; margin-bottom:24px; }
+    .profile-top { display:flex; align-items:center; gap:18px; margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid #F1F5F9; }
+    .avatar { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#2563EB,#60A5FA); color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800; }
+    .profile-top h2 { margin:0 0 4px; font-size:20px; font-weight:800; }
+    .profile-top p { margin:0; font-size:14px; color:#64748B; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .form-group { display:flex; flex-direction:column; gap:8px; }
+    .form-group label { font-size:14px; font-weight:700; }
+    .form-group input, .form-group select { width:100%; padding:13px 15px; border:1px solid #CBD5E1; border-radius:10px; font-size:14px; background:#F8FAFC; outline:none; }
+    .form-group input:disabled, .form-group select:disabled { background:#F1F5F9; color:#475569; border-color:#E2E8F0; }
+    .form-group input:not(:disabled), .form-group select:not(:disabled) { background:#fff; border-color:#2563EB; }
+    .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+    .stat-card { background:#fff; border:1px solid #E2E8F0; border-radius:16px; padding:20px; }
+    .stat-card small { font-size:13px; color:#64748B; font-weight:600; }
+    .stat-card strong { display:block; font-size:24px; font-weight:800; color:#2563EB; margin-top:6px; }
+    .booking-list { display:grid; gap:14px; }
+    .booking-item { border:1px solid #E2E8F0; border-radius:14px; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .badge-status { background:#DCFCE7; color:#15803D; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:700; }
+    .badge-status.selesai { background:#E2E8F0; color:#475569; }
+    .hidden { display:none; }
+    @media (max-width:768px) { .profile-layout { flex-direction:column; } .sidebar { width:100%; } .form-grid,.stats-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="top-nav">
+    <a href="index.html" class="brand"><i class="fa-solid fa-house-chimney"></i> ngekos?</a>
+    <div class="nav-right">
+      <span class="role-badge"><i class="fa-solid fa-graduation-cap"></i> Mahasiswa</span>
+      <button type="button" class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="profile-layout">
+    <aside class="sidebar">
+      <p class="sidebar-title">MENU MAHASISWA</p>
+      <button type="button" class="menu-item active" onclick="showTab('profil', this)">
+        <i class="fa-solid fa-user"></i> Profil Saya
+      </button>
+      <button type="button" class="menu-item" onclick="showTab('riwayat', this)">
+        <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Booking
+      </button>
+      <a href="index.html" class="menu-item"><i class="fa-solid fa-house"></i> Cari Kos Lagi</a>
+    </aside>
+
+    <main class="main-content">
+      <div id="tab-profil">
+        <div class="page-header">
+          <div>
+            <h1>Profil Saya</h1>
+            <p style="margin:6px 0 0;color:#64748B;font-size:14px;">Kelola informasi akun mahasiswa di Reuleut / Lhokseumawe.</p>
+          </div>
+          <div>
+            <button type="button" class="btn-primary" id="editBtn" onclick="toggleEdit()"><i class="fa-solid fa-pen"></i> Edit Profil</button>
+            <button type="button" class="btn-primary hidden" id="saveBtn" onclick="simpanProfil()"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+            <button type="button" class="btn-secondary hidden" id="cancelBtn" onclick="batalEdit()">Batal</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><small>Status Akun</small><strong style="font-size:18px;">Mahasiswa</strong></div>
+          <div class="stat-card"><small>Total Booking</small><strong>2</strong></div>
+          <div class="stat-card"><small>Area Favorit</small><strong id="statArea" style="font-size:18px;">Reuleut</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="profile-top">
+            <div class="avatar" id="avatarInitial">M</div>
+            <div>
+              <h2 id="displayName">Mahasiswa</h2>
+              <p id="displayEmail">-</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="namaInput">Nama Lengkap</label>
+              <input type="text" id="namaInput" disabled />
+            </div>
+            <div class="form-group">
+              <label for="emailInput">Email / Nomor HP</label>
+              <input type="text" id="emailInput" disabled />
+            </div>
+            <div class="form-group">
+              <label for="statusInput">Status Akun</label>
+              <select id="statusInput" disabled>
+                <option value="Pencari Kos (Mahasiswa)" selected>Pencari Kos (Mahasiswa)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="kampusInput">Kampus / Instansi</label>
+              <input type="text" id="kampusInput" value="Universitas Malikussaleh (Unimal)" disabled />
+            </div>
+            <div class="form-group">
+              <label for="areaInput">Lokasi Kos Pilihan</label>
+              <select id="areaInput" disabled>
+                <option value="Reuleut, Aceh Utara">Reuleut, Aceh Utara</option>
+                <option value="Bukit Indah, Lhokseumawe">Bukit Indah, Lhokseumawe</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tipeInput">Preferensi Tipe Kos</label>
+              <select id="tipeInput" disabled>
+                <option value="Kos Putri">Kos Putri</option>
+                <option value="Kos Putra">Kos Putra</option>
+                <option value="Kos Campur">Kos Campur</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-riwayat" class="hidden">
+        <div class="page-header"><div><h1>Riwayat Booking</h1></div></div>
+        <div class="card">
+          <div class="booking-list">
+            <div class="booking-item">
+              <div><h4 style="margin:0 0 4px;">Kost Putri Kak Ja</h4><p style="margin:0;font-size:13px;color:#64748B;"><i class="fa-solid fa-location-dot"></i> Reuleut, Aceh Utara · 1 Semester · Rp2.800.000</p></div>
+              <span class="badge-status">Aktif / Diproses</span>
+            </div>
+            <div class="booking-item">
+              <div><h4 style="margin:0 0 4px;">Kost Putri Bukit Indah</h4><p style="margin:0;font-size:13px;color:#64748B;"><i class="fa-solid fa-location-dot"></i> Bukit Indah, Lhokseumawe · 1 Semester · Rp2.800.000</p></div>
+              <span class="badge-status selesai">Selesai</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // PROTEKSI ROLE: Halaman ini HANYA untuk Mahasiswa / Pencari Kos
+    (function guardMahasiswa() {
+      const raw = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser') || localStorage.getItem('ngekos_user');
+      if (!raw) { window.location.replace('login.html'); return; }
+      try {
+        const u = JSON.parse(raw);
+        const r = String(u.role || u.status || '').toLowerCase();
+        if (r.includes('pemilik') || r.includes('owner')) { window.location.replace('dashboard.html'); return; }
+        if (r.includes('admin')) { window.location.replace('admin.html'); return; }
+      } catch (e) { window.location.replace('login.html'); }
+    })();
+
+    let profileData = {
+      nama: 'Mahasiswa',
+      email: '-',
+      status: 'Pencari Kos (Mahasiswa)',
+      kampus: 'Universitas Malikussaleh (Unimal)',
+      area: 'Reuleut, Aceh Utara',
+      tipe: 'Kos Putri'
+    };
+    let isEditing = false;
+
+    function loadProfile() {
+      const raw = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser') || localStorage.getItem('ngekos_user');
+      if (raw) {
+        try {
+          const u = JSON.parse(raw);
+          profileData.nama = u.nama || profileData.nama;
+          profileData.email = u.email || profileData.email;
+          profileData.status = 'Pencari Kos (Mahasiswa)';
+        } catch (e) {}
+      }
+      const saved = localStorage.getItem('ngekos_profile_edit');
+      if (saved) {
+        try { profileData = { ...profileData, ...JSON.parse(saved) }; } catch (e) {}
+      }
+      renderProfile();
+    }
+
+    function renderProfile() {
+      document.getElementById('namaInput').value = profileData.nama;
+      document.getElementById('emailInput').value = profileData.email;
+      document.getElementById('statusInput').value = 'Pencari Kos (Mahasiswa)';
+      document.getElementById('kampusInput').value = profileData.kampus;
+      document.getElementById('areaInput').value = profileData.area;
+      document.getElementById('tipeInput').value = profileData.tipe;
+      document.getElementById('displayName').textContent = profileData.nama;
+      document.getElementById('displayEmail').textContent = profileData.email;
+      document.getElementById('avatarInitial').textContent = (profileData.nama || 'M').charAt(0).toUpperCase();
+      document.getElementById('statArea').textContent = profileData.area.includes('Bukit') ? 'Bukit Indah' : 'Reuleut';
+    }
+
+    function setDisabled(d) {
+      ['namaInput','emailInput','statusInput','kampusInput','areaInput','tipeInput'].forEach(id => {
+        document.getElementById(id).disabled = d;
+      });
+    }
+    function toggleEdit() {
+      isEditing = true; setDisabled(false);
+      document.getElementById('editBtn').classList.add('hidden');
+      document.getElementById('saveBtn').classList.remove('hidden');
+      document.getElementById('cancelBtn').classList.remove('hidden');
+    }
+    function batalEdit() {
+      isEditing = false; renderProfile(); setDisabled(true);
+      document.getElementById('editBtn').classList.remove('hidden');
+      document.getElementById('saveBtn').classList.add('hidden');
+      document.getElementById('cancelBtn').classList.add('hidden');
+    }
+    function simpanProfil() {
+      const nama = document.getElementById('namaInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      if (!nama || !email) { alert('Nama dan Email wajib diisi!'); return; }
+      profileData = {
+        nama, email,
+        status: 'Pencari Kos (Mahasiswa)',
+        kampus: document.getElementById('kampusInput').value.trim() || '-',
+        area: document.getElementById('areaInput').value,
+        tipe: document.getElementById('tipeInput').value
+      };
+      localStorage.setItem('ngekos_profile_edit', JSON.stringify(profileData));
+      const cur = JSON.parse(localStorage.getItem('currentUser') || '{}');
+      cur.nama = nama; cur.email = email;
+      localStorage.setItem('currentUser', JSON.stringify(cur));
+      localStorage.setItem('ngekos_user', JSON.stringify(cur));
+      renderProfile(); batalEdit();
+      alert('Profil mahasiswa berhasil disimpan!');
+    }
+
+    function showTab(tab, btn) {
+      document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('tab-profil').classList.toggle('hidden', tab !== 'profil');
+      document.getElementById('tab-riwayat').classList.toggle('hidden', tab !== 'riwayat');
+    }
+
+    function logout() {
+      if (confirm('Yakin ingin logout?')) {
+        ['currentUser','ngekos_user','ngekos_profile','ngekos_profile_edit','ngekos_owner_data',
+         'user','loggedInUser','userData','email','userEmail','nama','username','role']
+          .forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+        window.location.href = 'login.html';
+      }
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>
